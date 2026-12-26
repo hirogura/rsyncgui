@@ -139,8 +139,12 @@ After=network.target
 
 [Service]
 Type=simple
+User=root
 WorkingDirectory=${INSTALL_DIR}
 ExecStart=/usr/bin/python3 ${INSTALL_DIR}/server.py
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
 Restart=always
 RestartSec=5
 TimeoutStopSec=5
